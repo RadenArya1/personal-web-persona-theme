@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="id" data-zoom="1">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <script src="../src/shared/zoom-lock.js"></script>
   <meta name="theme-color" content="#070a0e" />
   <title>Ethol Academic Notifier • Presensi Deck</title>
@@ -14,7 +16,9 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700;1,800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700;1,800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
 
   <!-- FontAwesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
@@ -35,6 +39,7 @@
   <link rel="preload" as="image" href="assets/bg-normal-p3-color-dark.png" />
   <link rel="preload" as="image" href="assets/bg-loop-p5-color-dark.png" />
 </head>
+
 <body class="ethol-body">
 
   <!-- Dancing Background Layers (Persona 3 & 5) -->
@@ -203,13 +208,15 @@
       <!-- CARD: ACTION CONTROLS -->
       <section class="card-deck actions-card" id="actionDeckCard" aria-label="Kontrol Aksi Presensi">
         <!-- Action 1: Presensi Instan -->
-        <button id="btnRunNow" class="btn-hero-action btn-action-presensi" onclick="runAbsen()" aria-label="Jalankan Presensi Sekarang">
+        <button id="btnRunNow" class="btn-hero-action btn-action-presensi" onclick="runAbsen()"
+          aria-label="Jalankan Presensi Sekarang">
           <span class="btn-action-title">Presensi Instan</span>
           <span class="btn-action-sub">CTRL + R — JALANKAN SEKARANG</span>
         </button>
 
         <!-- Action 2: Mulai / Hentikan Loop Otomatis -->
-        <button id="btnToggleLoop" class="btn-hero-action btn-action-loop" onclick="toggleLoopMode()" aria-label="Toggle Pengawasan Loop">
+        <button id="btnToggleLoop" class="btn-hero-action btn-action-loop" onclick="toggleLoopMode()"
+          aria-label="Toggle Pengawasan Loop">
           <span class="btn-action-title" id="loopBtnLabel">Mulai Loop Otomatis</span>
           <span class="btn-action-sub" id="loopBtnSub">INTERVAL ACAK 3–5 MENIT</span>
         </button>
@@ -228,7 +235,8 @@
                   <span class="sso-dot"></span>
                   <span>CAS SSO TERHUBUNG</span>
                 </span>
-                <button type="button" class="btn-privacy-inline" id="btnPrivacyToggle" onclick="toggleProfilePrivacy()" title="Sembunyikan / Tampilkan identitas" aria-label="Toggle privasi">
+                <button type="button" class="btn-privacy-inline" id="btnPrivacyToggle" onclick="toggleProfilePrivacy()"
+                  title="Sembunyikan / Tampilkan identitas" aria-label="Toggle privasi">
                   <i class="fa-solid fa-eye" id="privacyIcon"></i>
                 </button>
               </div>
@@ -269,9 +277,10 @@
 
         <div class="task-card-content" id="taskListContainer">
           <!-- Main Display Task (Dynamic / Fallback Sample) -->
-          <div class="task-active-item" id="heroTaskActive">
+          <div class="task-active-item" id="heroTaskActive" data-url="https://ethol.pens.ac.id/mahasiswa/tugas-online">
             <h4 class="task-item-title" id="heroTaskTitle">Laporan sementara LDR</h4>
-            <div class="task-item-meta" id="heroTaskMeta">Workshop Embedded System · Batas: Selasa, 10 November 2026 - 21:00</div>
+            <div class="task-item-meta" id="heroTaskMeta">Workshop Embedded System · Batas: Selasa, 10 November 2026 -
+              21:00</div>
             <div class="task-item-dosen" id="heroTaskDosen">Dosen: Afifah Dwi Ramadhani</div>
             <div class="task-item-note">Dikumpulkan melalui portal Ethol.</div>
             <div class="task-item-badges">
@@ -318,11 +327,14 @@
         <div class="log-card-body" id="trayBody">
           <div class="log-filter-row">
             <span class="filter-lbl">Filter:</span>
-            <button type="button" class="btn-filter-tag active" data-filter="all" onclick="filterConsoleLogs('all', this)">Semua</button>
+            <button type="button" class="btn-filter-tag active" data-filter="all"
+              onclick="filterConsoleLogs('all', this)">Semua</button>
             <span class="filter-dot">·</span>
-            <button type="button" class="btn-filter-tag" data-filter="presensi" onclick="filterConsoleLogs('presensi', this)">Presensi</button>
+            <button type="button" class="btn-filter-tag" data-filter="presensi"
+              onclick="filterConsoleLogs('presensi', this)">Presensi</button>
             <span class="filter-dot">·</span>
-            <button type="button" class="btn-filter-tag" data-filter="loop" onclick="filterConsoleLogs('loop', this)">Loop</button>
+            <button type="button" class="btn-filter-tag" data-filter="loop"
+              onclick="filterConsoleLogs('loop', this)">Loop</button>
           </div>
 
           <div class="console-screen-wrapper">
@@ -333,7 +345,8 @@
               </div>
             </div>
             <!-- Floating Scroll-To-Bottom Button -->
-            <button type="button" class="btn-scroll-bottom" id="btnScrollBottom" onclick="scrollConsoleToBottom()" title="Gulir ke log paling baru">
+            <button type="button" class="btn-scroll-bottom" id="btnScrollBottom" onclick="scrollConsoleToBottom()"
+              title="Gulir ke log paling baru">
               <i class="fa-solid fa-arrow-down"></i>
               <span>Ke Bawah</span>
             </button>
@@ -381,7 +394,8 @@
       <i class="fa-solid fa-arrows-rotate" id="mobileLoopIcon"></i>
       <span id="mobileLoopText">Loop</span>
     </button>
-    <button class="mobile-btn-aux" onclick="toggleDiagnosticsTray()" title="Buka Konsol Diagnostik" aria-label="Buka Konsol">
+    <button class="mobile-btn-aux" onclick="toggleDiagnosticsTray()" title="Buka Konsol Diagnostik"
+      aria-label="Buka Konsol">
       <i class="fa-solid fa-terminal"></i>
     </button>
   </aside>
@@ -390,7 +404,8 @@
   <div class="toast-wrap" id="toastContainer"></div>
 
   <!-- Modal Lightbox Screenshot Proof -->
-  <div class="modal-backdrop" id="screenshotModal" style="display:none;" onclick="closeScreenshotModal(event)" role="dialog" aria-modal="true" aria-labelledby="modalSsTitle" aria-describedby="modalSsSubtitle" tabindex="-1">
+  <div class="modal-backdrop" id="screenshotModal" style="display:none;" onclick="closeScreenshotModal(event)"
+    role="dialog" aria-modal="true" aria-labelledby="modalSsTitle" aria-describedby="modalSsSubtitle" tabindex="-1">
     <div class="modal-dialog" onclick="event.stopPropagation()">
       <div class="modal-head">
         <div class="modal-title-group">
@@ -402,13 +417,16 @@
             <span id="modalSsSubtitle" class="modal-sub">—</span>
           </div>
         </div>
-        <button class="btn-close-modal" id="modalCloseBtn" onclick="closeScreenshotModal()" title="Tutup Modal (Esc)" aria-label="Tutup modal bukti layar">
+        <button class="btn-close-modal" id="modalCloseBtn" onclick="closeScreenshotModal()" title="Tutup Modal (Esc)"
+          aria-label="Tutup modal bukti layar">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
       <div class="modal-body">
         <div class="modal-image-wrapper">
-          <img id="modalSsImage" src="" alt="Bukti Presensi Ethol" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='screenshots/presensi_sample.jpg';}" loading="lazy" />
+          <img id="modalSsImage" src="" alt="Bukti Presensi Ethol"
+            onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='screenshots/presensi_sample.jpg';}"
+            loading="lazy" />
         </div>
       </div>
       <div class="modal-foot">
@@ -431,7 +449,7 @@
   <!-- Persona 3 Reload Authentic SFX -->
   <audio id="sfx-select" src="../assets/sfx/select.mp3" preload="auto"></audio>
 
-  <script src="ethol.js?v=20260928_deck_v3"></script>
+  <script src="ethol.js?v=20261129_task_url_v1"></script>
   <script>
     function toggleProfilePrivacy() {
       const card = document.getElementById('studentProfileCard');
@@ -443,7 +461,7 @@
       }
       try {
         localStorage.setItem('ethol_privacy_masked', isMasked ? '1' : '0');
-      } catch (e) {}
+      } catch (e) { }
     }
 
     // Auto-restore saved privacy state
@@ -455,7 +473,7 @@
           if (card) card.classList.add('privacy-masked');
           if (icon) icon.className = 'fa-solid fa-eye-slash';
         }
-      } catch (e) {}
+      } catch (e) { }
     })();
 
     // Filter Console Logs (Segmented Control: Semua / Presensi / Loop)
@@ -596,9 +614,10 @@
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
+        navigator.serviceWorker.register('sw.js').catch(() => { });
       });
     }
   </script>
 </body>
+
 </html>

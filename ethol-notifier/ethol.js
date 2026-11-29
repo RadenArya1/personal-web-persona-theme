@@ -1034,6 +1034,16 @@ function connectSSE() {
 }
 
 // ─── TASKS LOADER ───────────────────────────────────────────
+const DEFAULT_ETHOL_TASK_URL = 'https://ethol.pens.ac.id/mahasiswa/tugas-online';
+
+function resolveTaskUrl(rawUrl) {
+  if (typeof rawUrl === 'string') {
+    const trimmed = rawUrl.trim();
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  }
+  return DEFAULT_ETHOL_TASK_URL;
+}
+
 async function loadTasks() {
   const container = $('taskListContainer');
   const badge = $('taskCountBadge');
@@ -1081,8 +1091,9 @@ async function loadTasks() {
 
     container.innerHTML = tasks.map(t => {
       const isToday = t.hTag === 'Hari Ini';
+      const taskUrl = resolveTaskUrl(t.url);
       return `
-        <article class="task-card${isToday ? ' urgent' : ''}">
+        <article class="task-card${isToday ? ' urgent' : ''}" data-url="${escapeHtml(taskUrl)}">
           <div class="task-card-header">
             <h4 class="task-card-title">${escapeHtml(t.title)}</h4>
             <span class="task-badge-h${isToday ? ' badge-today' : ''}">
@@ -1136,7 +1147,8 @@ function getSelectableElements() {
       if (!taskEl.closest('.task-empty') && !taskEl.classList.contains('task-empty')) {
         const titleEl = taskEl.querySelector('.task-card-title, .task-item-title');
         const title = titleEl ? titleEl.textContent.trim() : 'Tugas Akademik';
-        items.push({ el: taskEl, type: 'task', label: title });
+        const url = resolveTaskUrl(taskEl.dataset.url);
+        items.push({ el: taskEl, type: 'task', label: title, url });
       }
     });
   }
@@ -1202,9 +1214,10 @@ function executeSelectedAction() {
     }
   } else if (current.type === 'task') {
     const title = current.label || 'Tugas Akademik';
-    showToast(`Membuka portal Ethol: ${title}`, 'info');
+    const targetUrl = resolveTaskUrl(current.url || current.el.dataset.url);
+    showToast(`Membuka halaman tugas Ethol: ${title}`, 'info');
     try {
-      window.open('https://ethol.pens.ac.id/', '_blank');
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
     } catch (_) {}
   }
 }
