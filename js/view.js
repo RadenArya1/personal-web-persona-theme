@@ -171,7 +171,7 @@ const View = {
     this.els.featGrid.innerHTML = "";
     list.forEach((f, i) => {
       const a = document.createElement("a");
-      a.className = "card feat";
+      a.className = f.noGrayscale ? "card feat no-grayscale" : "card feat";
       a.href = f.url;
       if (f.url && (f.url.startsWith("http") || f.url.includes("casaos"))) {
         a.target = "_blank";
@@ -195,7 +195,7 @@ const View = {
     this.els.repoGrid.innerHTML = "";
     repos.forEach((r, i) => {
       const a = document.createElement("a");
-      a.className = "card";
+      a.className = r.name === "Universal-Converter-Studio" ? "card no-grayscale" : "card";
       a.href = r.html_url; a.target = "_blank"; a.rel = "noopener";
       a.style.setProperty("--tilt", ((this.hash(r.name) % 5) - 2) * 0.8 + "deg");
       a.style.setProperty("--d", i * 70 + "ms");

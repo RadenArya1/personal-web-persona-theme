@@ -857,10 +857,37 @@ body[data-screen]:not([data-screen="home"]) #hero-art {
   transform: scale(1.05);
 }
 
+.card.no-grayscale .thumb {
+  background: #000814;
+}
+
+.card.no-grayscale .thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(13, 27, 76, 0.28) 0%, rgba(0, 8, 20, 0.55) 75%),
+    linear-gradient(135deg, rgba(0, 8, 20, 0.48) 0%, rgba(13, 27, 76, 0.18) 55%, rgba(0, 8, 20, 0.48) 100%);
+}
+
+.card.no-grayscale .thumb img {
+  object-position: center 22%;
+  filter: contrast(1.08) brightness(0.95);
+}
+
+.card.no-grayscale:hover .thumb img,
+.card.no-grayscale.sel .thumb img {
+  filter: contrast(1.08) brightness(1);
+}
+
 .card .thumb::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
+  pointer-events: none;
   background: linear-gradient(115deg, transparent 78%, var(--red) 78.5%);
 }
 

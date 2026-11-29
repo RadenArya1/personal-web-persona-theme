@@ -31,7 +31,8 @@ const Model = {
       title: "UNIVERSAL CONVERTER STUDIO",
       tag: "Client-Side App", color: "#3dc8ff", live: true,
       url: "converter/index.html", cta: "Open Converter →",
-      img: "assets/menus/projects.jpg",
+      img: "converter/assets/bg-makoto-moon-hd.jpg",
+      noGrayscale: true,
       desc: "Konversi berkas PDF, Word (.docx), PowerPoint (.pptx), dan Gambar (JPG, PNG, WEBP, SVG) 100% aman dan privat di browser tanpa server upload.",
     },
     {
@@ -96,7 +97,7 @@ const Model = {
   projectImages: {
     "Arz-WEB": "assets/menus/home.jpg",
     "Ethol-Academic-Notifier": "assets/menus/projects.jpg",
-    "Universal-Converter-Studio": "assets/menus/skills.jpg",
+    "Universal-Converter-Studio": "converter/assets/bg-makoto-moon-hd.jpg",
     "Home-Server-CasaOS-Ops": "assets/menus/about.jpg",
   },
 
