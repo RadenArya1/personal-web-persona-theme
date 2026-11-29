@@ -635,6 +635,10 @@ async function runAutoAbsenDanTugas() {
             }
           }
 
+          const etholStatus = (typeof t.status === 'string' && /[a-zA-Z]/.test(t.status))
+            ? t.status.trim()
+            : 'Belum dikumpulkan';
+
           taskResults.push({
             id: `task_${Date.now()}_${courseIdx}_${taskResults.length}`,
             title: title,
@@ -643,7 +647,7 @@ async function runAutoAbsenDanTugas() {
             deadline: deadline,
             deadline_indonesia: formatIndonesianDate(deadline),
             hTag: calculateHTag(deadline),
-            status: 'Belum Mengumpulkan',
+            status: etholStatus,
             timeAgo: 'Mendekati Tenggat',
             url: `${CONFIG.baseUrl}/mahasiswa/matakuliah/${c.nomor}/tugas`,
           });

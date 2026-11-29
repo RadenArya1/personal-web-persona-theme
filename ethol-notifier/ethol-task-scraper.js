@@ -524,7 +524,7 @@ async function runTaskScraper() {
 
         // 2. Ekstraksi Status: <span class="_badgeStatusGreen_eo805_1599 _badgeStatusPill_eo805_1597">Sudah Dikumpulkan</span>
         let isSubmitted = false;
-        let statusLabel = 'Belum Mengumpulkan';
+        let statusLabel = 'Belum dikumpulkan';
 
         const greenBadge = document.querySelector('span[class*="_badgeStatusGreen_"], span._badgeStatusGreen_eo805_1599, [class*="_badgeStatusGreen"]');
         const pillBadges = Array.from(document.querySelectorAll('span[class*="_badgeStatusPill_"], [class*="_badgeStatusPill"], [class*="_badgeStatus"]'));
@@ -607,7 +607,7 @@ async function runTaskScraper() {
           deadline: taskAudit.deadline || 'Dalam 1 Minggu',
           deadline_indonesia: indonesianDeadline,
           hTag: hTag,
-          status: 'Belum Mengumpulkan',
+          status: taskAudit.statusLabel || 'Belum dikumpulkan',
           timeAgo: task.timeAgo,
           url: taskAudit.currentUrl,
         });

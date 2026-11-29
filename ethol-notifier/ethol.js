@@ -8,19 +8,19 @@
 
 // ─── STATE MANAGEMENT ───────────────────────────────────────
 const state = {
-  sseSource:        null,
-  pollTimer:        null,
-  loopActive:       false,
-  loopDurationSec:  240, // default ~4 mins in seconds
-  countdownTimer:   null,
-  nextRunTs:        null,
-  logCount:         0,
-  presensiList:     [],
-  diagnosticsOpen:  false,
-  lastRunResult:    null,
-  lastRunError:     null,
-  selectedIndex:    0,
-  _lastZeroPoll:    0
+  sseSource: null,
+  pollTimer: null,
+  loopActive: false,
+  loopDurationSec: 240, // default ~4 mins in seconds
+  countdownTimer: null,
+  nextRunTs: null,
+  logCount: 0,
+  presensiList: [],
+  diagnosticsOpen: false,
+  lastRunResult: null,
+  lastRunError: null,
+  selectedIndex: 0,
+  _lastZeroPoll: 0
 };
 
 const RING_CIRCUMFERENCE = 326.73; // 2 * PI * 52
@@ -30,9 +30,9 @@ const GatewayManager = {
   activePrefix: null,
 
   getCandidates() {
-    const isLocal = window.location.hostname === '127.0.0.1' || 
-                    window.location.hostname === 'localhost' || 
-                    window.location.protocol === 'file:';
+    const isLocal = window.location.hostname === '127.0.0.1' ||
+      window.location.hostname === 'localhost' ||
+      window.location.protocol === 'file:';
     const localPort = window.location.port || '8080';
     if (isLocal) {
       return [
@@ -187,8 +187,8 @@ function showToast(msg, type = 'info') {
   if (!container) return;
   const iconMap = {
     success: 'fa-circle-check',
-    error:   'fa-circle-xmark',
-    info:    'fa-circle-info'
+    error: 'fa-circle-xmark',
+    info: 'fa-circle-info'
   };
   const el = document.createElement('div');
   el.className = 'toast-item';
@@ -205,7 +205,7 @@ function showToast(msg, type = 'info') {
 
 // ─── PRESENSI LOCAL RETENTION (24 Hours) ─────────────────────
 const STORAGE_KEY = 'ethol_deck_presensi_v2';
-const ONE_DAY_MS  = 86400000;
+const ONE_DAY_MS = 86400000;
 const renderedSigs = new Set();
 
 function getCourseKey(text) {
@@ -284,11 +284,11 @@ function saveEntry(entry) {
       list.push(entry);
     }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(-50)));
-  } catch {}
+  } catch { }
 }
 
 function clearHistory() {
-  try { localStorage.removeItem(STORAGE_KEY); } catch {}
+  try { localStorage.removeItem(STORAGE_KEY); } catch { }
 }
 
 function isPresensiSuccess(text) {
@@ -451,7 +451,7 @@ function addDiagnosticLog(text, ts) {
   // Sembunyikan baris log presensi berhasil dari tray konsol diagnostik sesuai permintaan user ("hide untuk log ini")
   // (Data presensi ini sudah tampil rapi pada kartu linimasa visual)
   if (
-    lower.includes('presensi berhasil tercatat') || 
+    lower.includes('presensi berhasil tercatat') ||
     lower.includes('presensi berhasil diproses') ||
     (lower.includes('[sukses]') && lower.includes('presensi'))
   ) {
@@ -521,7 +521,7 @@ function clearConsole(silent = false) {
   updateMetrics();
 
   if (!silent) {
-    GatewayManager.fetchJson('clear-log', { method: 'POST' }).catch(() => {});
+    GatewayManager.fetchJson('clear-log', { method: 'POST' }).catch(() => { });
     showToast('Linimasa & log diagnostik berhasil dibersihkan.', 'info');
   }
 }
@@ -894,7 +894,7 @@ async function pollStatus() {
 
     // Simpan error & result terakhir untuk visual alert
     state.lastRunResult = data.lastRunResult || null;
-    state.lastRunError  = data.lastRunError || null;
+    state.lastRunError = data.lastRunError || null;
 
     // Hub metrics
     const timeFormatted = data.lastRunTs ? new Date(data.lastRunTs).toLocaleTimeString('id-ID', { hour12: false }) : 'Belum pernah';
@@ -982,16 +982,16 @@ async function syncLogs() {
         loadTasks();
       }
     }
-  } catch {}
+  } catch { }
 }
 
 function connectSSE() {
   if (state.sseSource) { state.sseSource.close(); state.sseSource = null; }
 
   try {
-    const isLocal = window.location.hostname === '127.0.0.1' || 
-                    window.location.hostname === 'localhost' || 
-                    window.location.protocol === 'file:';
+    const isLocal = window.location.hostname === '127.0.0.1' ||
+      window.location.hostname === 'localhost' ||
+      window.location.protocol === 'file:';
     const localPort = window.location.port || '8080';
 
     const sseUrl = isLocal
@@ -1026,7 +1026,7 @@ function connectSSE() {
         } else if (d.text && d.text.includes('[TUGAS]')) {
           loadTasks();
         }
-      } catch {}
+      } catch { }
     };
   } catch {
     setTimeout(connectSSE, 8000);
@@ -1042,6 +1042,14 @@ function resolveTaskUrl(rawUrl) {
     if (/^https?:\/\//i.test(trimmed)) return trimmed;
   }
   return DEFAULT_ETHOL_TASK_URL;
+}
+
+function resolveTaskStatus(rawStatus) {
+  if (typeof rawStatus === 'string') {
+    const trimmed = rawStatus.trim();
+    if (trimmed) return trimmed;
+  }
+  return 'Belum dikumpulkan';
 }
 
 async function loadTasks() {
@@ -1062,7 +1070,7 @@ async function loadTasks() {
           const directData = await directRes.json();
           if (Array.isArray(directData.tasks)) tasks = directData.tasks;
         }
-      } catch (_) {}
+      } catch (_) { }
     }
 
     if (badge) {
@@ -1092,6 +1100,8 @@ async function loadTasks() {
     container.innerHTML = tasks.map(t => {
       const isToday = t.hTag === 'Hari Ini';
       const taskUrl = resolveTaskUrl(t.url);
+      const taskStatus = resolveTaskStatus(t.status);
+      const isDoneStatus = /sudah|selesai/i.test(taskStatus);
       return `
         <article class="task-card${isToday ? ' urgent' : ''}" data-url="${escapeHtml(taskUrl)}">
           <div class="task-card-header">
@@ -1104,7 +1114,7 @@ async function loadTasks() {
           <div class="task-card-deadline"><i class="fa-regular fa-calendar-check"></i> Batas: <span class="dl-highlight">${escapeHtml(t.deadline_indonesia || t.deadline)}</span></div>
           <div class="task-card-footer">
             <span><i class="fa-solid fa-user-tie"></i> ${escapeHtml(t.dosen || 'Dosen Pengampu')}</span>
-            <span><i class="fa-solid fa-circle-exclamation"></i> Belum Selesai</span>
+            <span><i class="fa-solid ${isDoneStatus ? 'fa-circle-check' : 'fa-circle-exclamation'}"></i> ${escapeHtml(taskStatus)}</span>
           </div>
         </article>
       `;
@@ -1187,7 +1197,7 @@ function updateSelectionVisuals(newIndex, playAudio = false) {
     }
     try {
       current.el.focus({ preventScroll: true });
-    } catch (_) {}
+    } catch (_) { }
   }
 
   if (playAudio && (changed || !audioUnlocked)) {
@@ -1218,7 +1228,7 @@ function executeSelectedAction() {
     showToast(`Membuka halaman tugas Ethol: ${title}`, 'info');
     try {
       window.open(targetUrl, '_blank', 'noopener,noreferrer');
-    } catch (_) {}
+    } catch (_) { }
   }
 }
 
@@ -1349,7 +1359,7 @@ function unlockAudio() {
         sfx.pause();
         sfx.currentTime = 0;
         audioUnlocked = true;
-      }).catch(() => {});
+      }).catch(() => { });
     }
   } else {
     audioUnlocked = true;
@@ -1363,8 +1373,8 @@ function playSelect() {
     sfx.volume = 0.5;
     sfx.currentTime = 0;
     const p = sfx.play();
-    if (p && p.catch) p.catch(() => {});
-  } catch (_) {}
+    if (p && p.catch) p.catch(() => { });
+  } catch (_) { }
 }
 
 function playChime() {
@@ -1383,32 +1393,32 @@ function playChime() {
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
     osc.start(ctx.currentTime);
     osc.stop(ctx.currentTime + 0.45);
-  } catch {}
+  } catch { }
 }
 
 function sendNotification(title, body) {
   if (!('Notification' in window) || Notification.permission !== 'granted') return;
   if (navigator.vibrate) {
-    try { navigator.vibrate([200, 100, 200]); } catch {}
+    try { navigator.vibrate([200, 100, 200]); } catch { }
   }
   try {
     new Notification(title, { body, tag: 'autoabsen-alert' });
-  } catch {}
+  } catch { }
 }
 
 // ─── EXPOSE GLOBALS ─────────────────────────────────────────
-window.runAbsen              = runAbsen;
-window.toggleLoopMode        = toggleLoopMode;
-window.loadTasks             = loadTasks;
-window.clearConsole          = clearConsole;
+window.runAbsen = runAbsen;
+window.toggleLoopMode = toggleLoopMode;
+window.loadTasks = loadTasks;
+window.clearConsole = clearConsole;
 window.toggleDiagnosticsTray = toggleDiagnosticsTray;
-window.openScreenshotModal   = openScreenshotModal;
-window.closeScreenshotModal  = closeScreenshotModal;
+window.openScreenshotModal = openScreenshotModal;
+window.closeScreenshotModal = closeScreenshotModal;
 window.getSelectableElements = getSelectableElements;
 window.updateSelectionVisuals = updateSelectionVisuals;
 window.executeSelectedAction = executeSelectedAction;
-window.playSelect            = playSelect;
-window.unlockAudio           = unlockAudio;
+window.playSelect = playSelect;
+window.unlockAudio = unlockAudio;
 
 // ─── INITIALIZATION ─────────────────────────────────────────
 function sanitizeLegacyLogs() {
