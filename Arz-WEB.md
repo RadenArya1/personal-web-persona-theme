@@ -383,7 +383,7 @@ Modul automasi akademik mandiri (**Ethol Academic Notifier**) beroperasi sebagai
   - Scrim pelindung kontras teks di atas visual background Makoto Yuki.
   - Skala proporsional bulan purnama P3 (64px–76px) di pojok kanan atas layar tanpa menutupi panggung aksi.
   - Zero horizontal overflow (`max-width: 100vw; overflow-x: hidden;`) pada viewport 360px, 390px, dan 430px.
-- **Sinkronisasi Thumbnail Katalog Portal (`js/model.js`, `js/view.js`, `css/style.css`)**: Kartu *Universal Converter Studio* pada portal utama menampilkan latar `converter/assets/bg-makoto-moon-hd.jpg` dalam mode penuh warna (`.no-grayscale`) dengan framing `object-position: center 22%` serta overlay midnight-blue scrim yang serasi dengan antarmuka studio.
+- **Sinkronisasi Thumbnail Katalog Portal (`js/model.js`, `js/view.js`, `css/style.css`)**: Kartu *Universal Converter Studio* pada portal utama menampilkan latar `converter/assets/bg-makoto-moon-hd.jpg` dengan framing `object-position: center 22%`, tampil grayscale saat idle seperti kartu lainnya, dan beralih ke mode penuh warna + overlay midnight-blue scrim saat di-hover/select (`.no-grayscale:hover` / `.sel`).
 
 ---
 

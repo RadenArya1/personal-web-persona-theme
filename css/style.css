@@ -867,19 +867,25 @@ body[data-screen]:not([data-screen="home"]) #hero-art {
   inset: 0;
   z-index: 1;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s;
   background:
     radial-gradient(circle at 50% 50%, rgba(13, 27, 76, 0.28) 0%, rgba(0, 8, 20, 0.55) 75%),
     linear-gradient(135deg, rgba(0, 8, 20, 0.48) 0%, rgba(13, 27, 76, 0.18) 55%, rgba(0, 8, 20, 0.48) 100%);
 }
 
+.card.no-grayscale:hover .thumb::before,
+.card.no-grayscale.sel .thumb::before {
+  opacity: 1;
+}
+
 .card.no-grayscale .thumb img {
   object-position: center 22%;
-  filter: contrast(1.08) brightness(0.95);
 }
 
 .card.no-grayscale:hover .thumb img,
 .card.no-grayscale.sel .thumb img {
-  filter: contrast(1.08) brightness(1);
+  filter: grayscale(0) contrast(1.08) brightness(1);
 }
 
 .card .thumb::after {
