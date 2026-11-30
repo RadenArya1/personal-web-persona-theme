@@ -95,7 +95,8 @@ const Model = {
 
   // Optional thumbnail overrides: repo name → image path.
   projectImages: {
-    "Arz-WEB": "assets/menus/home.jpg",
+    "Arz-WEB": "assets/menus/arz-web-grimoire.jpg",
+    "personal-web-persona-theme": "assets/menus/about.jpg",
     "Ethol-Academic-Notifier": "assets/menus/projects.jpg",
     "Universal-Converter-Studio": "converter/assets/bg-makoto-moon-hd.jpg",
     "Home-Server-CasaOS-Ops": "assets/menus/about.jpg",
